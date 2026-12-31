@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Case 2 | ETCS Lambda braking lab</title><link rel="stylesheet" href="lab.css"></head><body class="lab"><main><header><span>Railway systems &nbsp; / &nbsp; Braking lab</span><nav><a href="index.html">Case 1 · Overlap</a><a aria-current="page" href="lambda.html">Case 2 · Lambda</a><a href="https://github.com/AnkushBKAVACH/kavach-braking-study/blob/main/docs/design.md">Design &amp; tests ↗</a></nav></header><h1>Same braking percentage. Why a longer stop?</h1>
+<p>Change the train length while keeping λ constant. Compare the distance travelled during brake build-up with the distance needed to reduce speed to zero.</p>
+<nav aria-label="Passenger train examples">
+<button data-case="400,400">400 m · λ 80%</button>
+<button data-case="400,700">700 m · λ 80%</button>
+<button data-case="300,400">400 m · λ 60%</button>
+<button data-case="750,400">400 m · λ 150%</button>
+</nav>
+<article><aside><small>Passenger · P position</small>
+<label>Train mass (t)<input type="number" min="1" step="1" value="500" id="mass"></label>
+<label>Braked weight (t)<input type="number" min="1" step="1" value="400" id="weight"></label>
+<label>Length (m)<input type="number" min="100" max="900" value="400" id="length"></label>
+<label>Speed (km/h)<input type="number" min="0" max="120" step="0.1" value="120" id="speed"></label>
+<input type="range" min="0" max="120" value="120" step="0.1" aria-label="Approach speed" id="slider">
+<p id="error" role="alert"></p>
+<p>λ = 100 × total rated braked weight ÷ train mass. Braked weight describes braking performance and can exceed train mass.</p>
+<p>Study range · λ 50–160%, length 100–900 m, speed 0–120 km/h. Level track and a stop target.</p>
+<button id="export">Export curve CSV</button>
+</aside>
+<figure id="results">
+<section aria-live="polite"><div><small>Lambda</small><strong id="percent"></strong></div><div><small>Service</small><strong id="service"></strong></div><div><small>Emergency</small><strong id="emergency"></strong></div></section>
+<div class="key"><span style="color:#155cba">Full service</span><span style="color:#b34412">Emergency</span></div>
+<svg id="curve" role="img" aria-label="Approach speed versus modelled distance to stop"></svg>
+<div id="probe"></div><p id="why"></p>
+</figure></article>
+<div id="trace">
+<details open><summary>01 &nbsp; Where does the distance go?</summary>
+<div class="scroll"><table><thead><tr><th>Brake</th><th>Input λ</th><th>Build-up (s)</th><th>Delay (m)</th><th>Deceleration (m)</th><th>Total (m)</th></tr></thead><tbody id="totals"></tbody></table></div>
+<p id="explain"></p></details>
+<details open><summary>02 &nbsp; Follow the speed bands down to zero</summary>
+<div class="scroll"><table><thead><tr><th>Brake</th><th>From → to (km/h)</th><th>Basic rate (m/s²)</th><th>Distance (m)</th></tr></thead><tbody id="bands"></tbody></table></div>
+<p>Each row contributes (entry speed² − exit speed²) ÷ (25.92 × basic rate), with speeds in km/h. Add the rows, then add the distance covered at constant speed during equivalent build-up.</p></details>
+</div>
+<details open><summary>03 &nbsp; What can we conclude?</summary>
+<p>Change only the length from 400 to 700 m. The brake rates stay fixed while the equivalent times change. Next try λ 150%. The service input stops at 135%, while emergency uses the full value.</p>
+<p>Each point is a separate stop calculation. This limited ETCS conversion example omits safety corrections, supervision logic and train dynamics. It gives no permitted speed or operational braking advice. Case 1 uses separate fixed inputs.</p>
+<a href="https://www.era.europa.eu/system/files/2022-11/Introduction%20to%20ETCS%20braking%20curves.pdf">Read the ERA introduction to braking curves ↗</a></details></main>
+<script src="src/lambda.js"></script><script src="src/view.js"></script></body></html>

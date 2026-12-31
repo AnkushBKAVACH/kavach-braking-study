@@ -1,4 +1,39 @@
-# KAVACH · Case 1 | How much does overlap shift the brake point?
+# Railway braking lab
+
+[**Run Case 2 · Lambda model**](https://ankushbkavach.github.io/kavach-braking-study/lambda.html)　|　[Case 1 · Overlap](https://ankushbkavach.github.io/kavach-braking-study/)　|　[System design and tests](docs/design.md)
+
+**Two passenger trains approach a stop at 120 km/h. Both have a braked weight percentage of 80%. Why does one need 260 m more in this model?**
+
+## Case 2 · From train data to braking curves
+
+Keep train mass at 500 t and rated braked weight at 400 t. Change only the length. This controlled comparison isolates the contribution of equivalent build-up time.
+
+| Length | Service time | Distance during build-up | Distance during deceleration | Service total | Emergency total |
+|---:|---:|---:|---:|---:|---:|
+| 400 m | 10.60 s | 353.33 m | 826.71 m | 1,180.04 m | 994.04 m |
+| 700 m | 18.40 s | 613.33 m | 826.71 m | 1,440.04 m | 1,181.04 m |
+
+The extra 7.8 seconds account for the entire **260 m** difference. [Try the two presets](https://ankushbkavach.github.io/kavach-braking-study/lambda.html), then set λ to 60% and look for the short speed band between 97.20 and 100 km/h.
+
+### Explore the engineering
+
+| Question | Where to look |
+|---|---|
+| How do train data become a speed profile? | [Architecture, equations and worked example](docs/design.md) |
+| How are the band edges handled? | [Calculation module](src/lambda.js) |
+| Can I reproduce the curve? | [Graph and CSV generation](src/view.js) |
+| What happens at limits or with invalid inputs? | [Boundary tests](tests/lambda.test.js) |
+
+Open **lambda.html** with the project folders intact or use the live page. Run both suites from the repository root with Node.js 18+ and Python 3.10+.
+
+```sh
+node --test tests/lambda.test.js
+python3 verify.py
+```
+
+Case 2 explores a limited historical ETCS Lambda conversion for passenger trains on level track. Case 1 independently explores service intervention with fixed parameters. Neither example is validated for operational use.
+
+## Case 1 · How much does overlap shift the brake point?
 
 [Open the interactive graphs](https://ankushbkavach.github.io/kavach-braking-study/) · [View the comparison chart](KAVACH_Overlap.png) · [Download the example data](examples.csv)
 
