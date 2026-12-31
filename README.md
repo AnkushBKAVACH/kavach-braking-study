@@ -1,4 +1,4 @@
-# KAVACH braking study | What does 100 m of overlap change?
+# KAVACH braking study | Case 1 | What does 100 m of overlap change?
 
 **[Open the interactive calculator](https://ankushbkavach.github.io/kavach-braking-study/)**
 
@@ -32,12 +32,10 @@ Use speed v in m/s and signed uniform grade g in per mille, positive uphill. Wit
 - SBI1 = S + 9v. SBI2 = E − overlap + 5v + 9v.
 - FLOI = max(SBI1, SBI2). Shift = FLOI at zero overlap − FLOI at selected overlap.
 
-[examples.csv](examples.csv) contains 12 examples. To repeat the calculation checks, run **python verify.py** in this folder with Python 3.10+ and Node.js 18+ available. This rewrites examples.csv. It checks ordering, overlap behaviour and finite results for 282,051 integer combinations (10–120 km/h, 0–120 m and −10 to +10 per mille), independently recomputes 12 examples using four bands and compares three results with the draft figures.
+[examples.csv](examples.csv) contains 12 examples. To repeat the calculation checks, run **python verify.py** in this folder with Python 3.10+ and Node.js 18+ available. This rewrites examples.csv. It checks ordering, overlap behaviour and finite results for 282,051 integer combinations (10–120 km/h, 0–120 m and −10 to +10 per mille), independently recomputes 12 examples using four bands and compares three results with fixed numerical benchmarks.
 
 ## Systems engineering boundary
 
 The study covers prediction only. To evaluate a physical stop, compare predicted threshold crossing, command time, measured brake development and actual position on a common timeline. A threshold calculation cannot establish where a train stopped.
-
-Independent educational study based on IRISET/CoE, CoE/Kavach/2024/004 v0.1, September 2024, Draft for Field Trials, §§3.2.8.5 and 4.2.6, Table 10 and Figures 35, 38 and 41. Table 9 labels the delays differently. This study follows the worked example with service 9 s and emergency 5 s. These are example inputs only.
 
 No real train data, operational commands, controller implementation, odometry uncertainty, release speed supervision or changing gradients are included. This is not an official implementation or safety validation. Do not use for driving, commissioning or operational decisions.
