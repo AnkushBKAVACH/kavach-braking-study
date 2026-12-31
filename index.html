@@ -1,21 +1,54 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>KAVACH | Braking curve study</title>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KAVACH | Overlap and service intervention</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f5f5ed;color:#132f40;font:16px/1.48 system-ui,sans-serif}main{max-width:1080px;margin:auto;padding:30px 22px}header,section,.buttons{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header,small{font-size:12px;font-weight:700;letter-spacing:1.3px}header{border-bottom:1px solid #b4c5c2;padding-bottom:15px;color:#006957}h1{font-size:clamp(28px,4vw,43px);line-height:1.14;letter-spacing:-1.4px;margin:28px 0 10px}p{margin:0 0 17px}button{font:inherit;font-size:14px;background:white;border:1px solid #b4c5c2;border-radius:20px;padding:8px 14px;color:inherit;cursor:pointer}button:hover,button.on{color:white;background:#006957}.buttons{justify-content:flex-start;gap:7px}article{display:grid;grid-template-columns:260px 1fr;gap:18px;margin:22px 0}aside,figure,details{margin:0;border:1px solid #d5ded7;border-radius:14px;background:white;padding:20px}label{display:block;margin-bottom:24px;font-weight:600;font-size:14px}output{float:right;color:#006957}input{display:block;accent-color:#007c69;width:100%;margin:11px 0 0}section{background:#123244;padding:17px 22px;border-radius:10px;color:white}strong{font-size:27px;display:block;font-variant-numeric:tabular-nums;color:#8de6d1}figure{min-width:0}svg{display:block;width:100%;margin:10px 0}summary{font-weight:600;cursor:pointer}aside p{font-size:14px;color:#435a66}#why{margin:0;border-left:3px solid #007c69;padding-left:12px}details p{margin:12px 0}a{color:#006957}@media(max-width:760px){article{grid-template-columns:1fr}main{padding:16px 10px}figure{padding:10px}aside{display:grid;grid-template-columns:1fr 1fr;gap:10px}label{margin:0}aside p{margin:0}strong{font-size:21px}section{padding:10px}small{font-size:10px}}
-</style>
-<main><header><span>RAILWAY SYSTEMS &nbsp; / &nbsp; KAVACH</span><span>Case 1</span></header>
-<h1>Does 100 m of overlap move the brake point by 100 m?</h1>
-<p>Compare the two service brake thresholds for a stop. The larger distance calls for earlier intervention.</p>
-<div class="buttons"><button data-v="70" data-g="0">70 km/h · level</button><button data-v="120" data-g="0">120 km/h · level</button><button data-v="120" data-g="-10">1 in 100 falling</button><button data-v="120" data-g="10">1 in 100 rising</button></div>
-<article><aside>
-<label>Speed <output id="vo"></output><input id="speed" type="range" min="10" max="120" value="70" aria-label="Speed in km/h"></label>
-<label>Overlap <output id="oo"></output><input id="over" type="range" min="0" max="120" value="100" aria-label="Overlap in metres"></label>
-<label>Gradient <output id="go"></output><input id="grade" type="range" min="-10" max="10" value="0" aria-label="Signed gradient in per mille"></label>
-<p>Positive grades rise in the direction of travel. Negative grades fall.</p>
-<p>Distances are measured before the end of authority (EOA). A negative value lies beyond the EOA. Overlap does not authorise further movement.</p>
-</aside><figure><section aria-live="polite"><div><small>INTERVENTION · FLOI</small><strong id="floi"></strong></div><div><small>SHIFT VS ZERO OVERLAP</small><strong id="shift"></strong></div></section>
-<svg id="plot" viewBox="0 0 620 295" role="img" aria-label="Service brake thresholds versus overlap"></svg>
-<p id="why"></p></figure></article>
-<details open><summary>Follow the calculation</summary><p id="calc"></p><p>Full service deceleration is 0.9 m/s² up to 70 km/h and 0.6 m/s² above it. Emergency deceleration is 1.0 m/s². For each band, distance = (initial speed² − final speed²) / (2 × effective deceleration). Speeds are in m/s. Add the signed grade contribution to each deceleration.</p><p>Service path (SBI1) = service braking distance + 9v. Emergency-based path (SBI2) = emergency braking distance − overlap + 5v + 9v. FLOI = max(SBI1, SBI2). The chart shows threshold distances at one speed, not a time history.</p></details>
+*{box-sizing:border-box}body{margin:0;background:#f2f5f5;color:#102e43;font:16px/1.48 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1150px;margin:auto;padding:22px}header,nav,.row,label,.key{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header,small{font-size:12px;font-weight:750;letter-spacing:1.25px;text-transform:uppercase}header{border-bottom:1px solid #c9d7d9;padding-bottom:14px;color:#007061}
+h1{font-size:clamp(26px,3.7vw,42px);line-height:1.16;letter-spacing:-1.3px;margin:22px 0 8px}p{margin:0 0 16px;color:#41596b}
+button,input{font:inherit;color:inherit}button{font-size:14px;font-weight:600;background:white;border:1px solid #c3d3d6;border-radius:7px;padding:8px 13px;cursor:pointer}
+button:hover,button[aria-pressed=true]{color:white;background:#07695e;border-color:#07695e}nav,.key{justify-content:flex-start;gap:7px}
+article{display:grid;grid-template-columns:265px minmax(0,1fr);gap:16px;margin:18px 0}
+aside,figure,details{margin:0;border:1px solid #d5dedf;border-radius:13px;background:white;padding:19px}
+label{margin-top:22px;font-size:14px;font-weight:650}input[type=number]{width:79px;padding:5px 4px;text-align:right;border:1px solid #b6c8ce;border-radius:6px}
+input[type=range]{width:100%;accent-color:#00796b;margin:12px 0 0;cursor:pointer}
+aside p,.note,details{font-size:14px}aside p{margin-top:20px}section{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;background:#112f45;padding:15px 20px;border-radius:10px;color:white}
+strong{font-size:clamp(20px,2.3vw,28px);display:block;color:#98f3df}figure nav{margin:16px 0 10px}
+.key{gap:17px;font-size:14px;font-weight:650}.key span:before{content:"";display:inline-block;width:22px;border-top:3px solid;margin:0 6px 4px 0}.key span:nth-child(2):before{border-top-style:dashed}
+svg{display:block;width:100%;cursor:crosshair;touch-action:pan-y}
+#why{border-left:3px solid #08776a;padding-left:12px;margin:0;font-size:15px}
+#probe{color:#143f50;background:#eaf3f1;padding:9px 12px;border-radius:6px;font-size:14px;margin-bottom:12px}
+summary{cursor:pointer;font-weight:bold}details{margin:14px 0}details p{margin:12px 0}
+table{width:100%;text-align:right;border-collapse:collapse;font-size:14px}th,td{padding:9px;border-bottom:1px solid #dce5e8}th:first-child,td:first-child{text-align:left}.scroll{overflow:auto}
+@media(max-width:780px){article{grid-template-columns:1fr}main{padding:14px 10px}figure{min-width:0}figure,aside,details{padding:12px}aside{display:grid;gap:8px;grid-template-columns:repeat(3,minmax(0,1fr))}aside .row,aside p{grid-column:1/-1;margin:0}label{margin:0;display:block}input[type=number]{display:block;width:100%;margin-top:7px}button{font-size:13px;padding:7px}section{padding:11px;gap:6px}small{font-size:10px;letter-spacing:.5px}strong{font-size:clamp(15px,4vw,23px)}.key{gap:8px;font-size:13px}#probe{font-size:13px}}
+</style></head>
+<body><main>
+<header><span>Railway systems &nbsp; / &nbsp; KAVACH</span><span style="text-transform:none">Case 1</span></header>
+<h1>Does 120 m of overlap move the brake point by 120 m?</h1>
+<p>Compare the two service brake thresholds. The larger distance before the end of authority (EOA) calls for earlier intervention.</p>
+<nav id="presets" aria-label="Examples"><button data-v="70" data-g="0">70 km/h · level</button><button data-v="120" data-g="0">120 km/h · level</button><button data-v="120" data-g="-10">1 in 100 falling</button><button data-v="120" data-g="10">1 in 100 rising</button></nav>
+<article><aside><div class="row"><small>Inputs</small><button id="reset">Reset</button></div>
+<div><label>Speed (km/h)<input type="number" id="k" min="10" max="120" step="0.1" value="70"></label><input type="range" aria-label="Speed in km/h" id="ks" min="10" max="120" step="0.1" value="70"></div>
+<div><label>Overlap (m)<input type="number" id="o" min="0" max="120" step="0.1" value="120"></label><input type="range" aria-label="Overlap in metres" id="os" min="0" max="120" step="0.1" value="120"></div>
+<div><label>Grade (‰)<input type="number" id="g" min="-10" max="10" step="0.1" value="0"></label><input type="range" aria-label="Signed gradient in per mille" id="gs" min="-10" max="10" step="0.1" value="0"></div>
+<p>Positive grades rise. Negative grades fall. A 1 in 100 fall is −10‰.</p>
+<p>Overlap moves the emergency curve’s target beyond the EOA. It does not grant authority to pass it.</p>
+<div class="row"><button id="csv">Export CSV</button><button id="save">Save SVG</button></div>
+</aside>
+<figure>
+<section aria-live="polite"><div><small>FLOI</small><strong id="floi"></strong></div><div><small>Shift vs 0 m</small><strong id="shift"></strong></div><div><small>Governing</small><strong id="gov"></strong></div></section>
+<nav id="modes" aria-label="Graph horizontal axis"><button data-axis="o">Overlap</button><button data-axis="k">Speed</button><button data-axis="g">Gradient</button></nav>
+<div class="key"><span style="color:#155cba" id="s1"></span><span style="color:#b34412" id="s2"></span></div>
+<svg id="plot" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Service brake thresholds in metres"></svg>
+<div id="probe"></div><p id="why"></p>
+</figure></article>
+<details open><summary>What changes between 0, 50, 100 and 120 m?</summary>
+<div class="scroll"><table><thead><tr><th>Overlap (m)</th><th>SBI1 (m)</th><th>SBI2 (m)</th><th>FLOI (m)</th><th>Shift (m)</th><th>Governing</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p>FLOI means first line of intervention. Shift measures how much closer to the EOA the threshold moves compared with zero overlap. A negative SBI2 is beyond the EOA in this coordinate system.</p></details>
+<details open><summary>Follow the calculation</summary><p id="math"></p>
+<p>Use v in m/s. Add the signed grade contribution 9.81 × grade (‰) / 1100 to each braking deceleration, assuming 10% rotating mass. For each speed band, distance = (initial speed² − final speed²) / (2 × effective deceleration).</p>
+<p>Service braking uses 0.9 m/s² up to 70 km/h and 0.6 m/s² above it. Emergency braking uses 1.0 m/s². SBI1 = service distance + 9v. SBI2 = emergency distance − overlap + 5v + 9v. FLOI = max(SBI1, SBI2).</p>
+<p>The two paths meet when overlap equals SBI2 at zero overlap minus SBI1. The green ring marks the selected FLOI. Move the pointer or tap to inspect another point. The axis scales adjust to the current inputs.</p></details>
 </main>
 <script>
 const el=id=>document.getElementById(id), fmt=n=>n.toFixed(2)+' m';
@@ -26,23 +59,54 @@ function model(k,o,g){
  return {v,a,s,e,first,base,second,f,shift:Math.max(first,base)-f};
 }
 function draw(){
- const k=+el('speed').value,o=+el('over').value,g=+el('grade').value;
- const {v,a,s,e,first,base,second,f,shift}=model(k,o,g);
- document.querySelectorAll('button').forEach(b=>b.classList.toggle('on',+b.dataset.v===k&&+b.dataset.g===g&&o===100));
- const set=(id,val)=>el(id).textContent=val;
- set('vo',k+' km/h');set('oo',o+' m');set('go',g+'‰');set('floi',fmt(f));set('shift',fmt(shift));
- const cross=base-first;
- set('why',(Math.abs(first-second)<1e-8?'Both paths coincide.':(first>second?'SBI1':'SBI2')+' governs here.')+' '+(cross<=0?'SBI1 already governs at zero overlap.':cross<=120?'The paths meet at '+fmt(cross)+' of overlap. Beyond that, SBI1 fixes the service threshold.':'SBI2 governs across the plotted range.'));
- set('calc','At '+v.toFixed(3)+' m/s, grade contributes '+a.toFixed(5)+' m/s². SBI1 = '+fmt(s)+' + '+fmt(9*v)+' = '+fmt(first)+'. SBI2 = '+fmt(e)+' − '+fmt(o)+' + '+fmt(5*v)+' + '+fmt(9*v)+' = '+fmt(second)+'. Values rounded for display.');
- const lo=Math.min(first,base-120),hi=Math.max(first,base),x=t=>76+4.3*t,y=d=>220-145*(d-lo)/(hi-lo);
- const line=(a,b,c,d,f,w=1,dash='')=>'<line x1="'+a+'" y1="'+b+'" x2="'+c+'" y2="'+d+'" stroke="'+f+'" stroke-width="'+w+'" stroke-dasharray="'+dash+'"/>';
- const text=(a,b,t,f='#324d5a',align='middle')=>'<text font-size="17" x="'+a+'" y="'+b+'" text-anchor="'+align+'" fill="'+f+'">'+t+'</text>';
- let h=text(10,25,'SBI1   '+fmt(first),'#145eb1','start')+text(300,25,'SBI2   '+fmt(second),'#ad4215','start');
- for(let i=0;i<=4;i++){let d=lo+i*(hi-lo)/4;h+=line(76,y(d),592,y(d),'#dde4e5')+text(66,y(d)+6,d.toFixed(0),undefined,'end')}
- for(let i=0;i<=120;i+=20)h+=text(x(i),254,i);
- h+=text(334,287,'Overlap (m)')+text(12,55,'m',undefined,'start')+line(x(o),56,x(o),234,'#536c71',1.6,'4 4')+line(76,y(first),592,y(first),'#145eb1',4)+line(76,y(base),592,y(base-120),'#ad4215',4,'10 4')+'<circle cx="'+x(o)+'" cy="'+y(f)+'" r="7" fill="#006957" stroke="white" stroke-width="2"/>';
- el('plot').innerHTML=h;
+ const p=inputs(),m=at(p),cross=m.base-m.first;
+ for(const b of document.querySelectorAll('[data-v]'))b.setAttribute('aria-pressed',+b.dataset.v===p.k&&+b.dataset.g===p.g&&p.o===120);
+ for(const b of document.querySelectorAll('[data-axis]'))b.setAttribute('aria-pressed',b.dataset.axis===axis);
+ put('floi',fmt(m.f));put('shift',fmt(m.shift));put('gov',govern(m));
+ put('s1','SBI1  '+fmt(m.first));put('s2','SBI2  '+fmt(m.second));
+ put('why',cross<0?'SBI1 already governs at zero overlap. Additional overlap leaves FLOI unchanged.':cross>120?'SBI2 governs across the full 0–120 m range.': 'At '+p.k+' km/h the two paths meet at '+fmt(cross)+' of overlap. Beyond this point SBI1 governs and the shift stops increasing.');
+ put('math','Speed = '+m.v.toFixed(4)+' m/s. Grade contribution = '+m.a.toFixed(6)+' m/s². SBI1 = '+fmt(m.s)+' + '+fmt(9*m.v)+' = '+fmt(m.first)+'. SBI2 = '+fmt(m.e)+' − '+fmt(p.o)+' + '+fmt(5*m.v)+' + '+fmt(9*m.v)+' = '+fmt(m.second)+'. Only displayed values are rounded.');
+ el('rows').innerHTML=[0,50,100,120].map(o=>{const q=at({...p,o});return '<tr><td>'+o+'</td>'+[q.first,q.second,q.f,q.shift].map(v=>'<td>'+v.toFixed(2)+'</td>').join('')+'<td>'+govern(q)+'</td></tr>'}).join('');
+ const [low,high,title,ticks]=axes[axis],W=Math.max(270,plot.clientWidth),H=W<500?275:315,L=52,R=W-19,T=48,B=H-54;
+ plot.setAttribute('viewBox','0 0 '+W+' '+H);
+ const points=sweep(p),bottom=Math.min(...points.map(q=>Math.min(q.first,q.second))),top=Math.max(...points.map(q=>q.f));
+ const rough=(top-bottom)/5,step=[1,2,2.5,5,10,20,25,50,100,200,250,300,400,500].find(q=>q>=rough)||1000;
+ const min=Math.floor((bottom-.015*(top-bottom))/step)*step,max=Math.ceil((top+.015*(top-bottom))/step)*step;
+ const X=x=>L+(x-low)*(R-L)/(high-low),Y=y=>B-(y-min)*(B-T)/(max-min);
+ const line=(a,b,c,d,colour='#dbe3e6',dash='')=>'<line x1="'+a+'" y1="'+b+'" x2="'+c+'" y2="'+d+'" stroke="'+colour+'" stroke-dasharray="'+dash+'"/>';
+ const label=(x,y,s,anchor='middle',fill='#40596b')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'" fill="'+fill+'" font-size="12">'+s+'</text>';
+ let h='<g font-family="Arial,sans-serif">'+label(5,19,'Distance before EOA (m)','start');
+ for(let y=min;y<=max;y+=step)h+=line(L,Y(y),R,Y(y),y===0?'#526975':'#dae4e8')+label(L-8,Y(y)+4,y,'end');
+ for(let x of ticks)h+=line(X(x),T,X(x),B)+label(X(x),B+19,x);
+ h+=label((L+R)/2,H-7,title);
+ for(const [key,color,dash] of [['first','#155cba',''],['second','#b34412','8 5']]){
+ h+='<polyline fill="none" stroke="'+color+'" stroke-width="2.6" stroke-dasharray="'+dash+'" points="'+points.map(q=>X(q.x).toFixed(3)+','+Y(q[key]).toFixed(3)).join(' ')+'"/>'}
+ if(axis==='o'&&cross>=0&&cross<=120){
+ let x=X(cross);h+=line(x,T,x,B,'#526975','3 3')+label(Math.min(R-36,Math.max(L+36,x)),T-8,fmt(cross),'middle','#00695e')+'<circle cx="'+x+'" cy="'+Y(m.first)+'" r="4" fill="#193c51"/>'}
+ h+=line(X(p[axis]),T,X(p[axis]),B,'#007969','6 3')+'<circle cx="'+X(p[axis])+'" cy="'+Y(m.f)+'" r="6" stroke="#007969" stroke-width="3" fill="white"/><g id="cursor"></g></g>';
+ plot.innerHTML=h;
+ const inspect=x=>{let q=at({...p,[axis]:x});put('probe',x.toFixed(1)+' '+units[axis]+'   ·   SBI1 '+fmt(q.first)+'   ·   SBI2 '+fmt(q.second)+'   ·   FLOI '+fmt(q.f))};
+ plot.onpointermove=plot.onpointerdown=e=>{const x=Math.max(L,Math.min(R,e.clientX-plot.getBoundingClientRect().left));inspect(Math.round(10*(low+(x-L)*(high-low)/(R-L)))/10);el('cursor').innerHTML=line(x,T,x,B,'#7b8b96')};
+ plot.onpointerleave=e=>{if(e.pointerType!=='touch'){inspect(p[axis]);el('cursor').innerHTML=''}};
+ inspect(p[axis]);
 }
-document.querySelectorAll('input').forEach(i=>i.oninput=draw);
-document.querySelectorAll('button').forEach(b=>b.onclick=()=>{el('speed').value=b.dataset.v;el('grade').value=b.dataset.g;el('over').value=100;draw()});draw()
-</script></html>
+const plot=el('plot'),put=(id,v)=>el(id).textContent=v,inputs=()=>({k:+el('ks').value,o:+el('os').value,g:+el('gs').value});
+const at=p=>model(p.k,p.o,p.g),govern=q=>Math.abs(q.first-q.second)<1e-9?'Both':q.first>q.second?'SBI1':'SBI2';
+let axis='o';
+const units={o:'m',k:'km/h',g:'‰'},axes={o:[0,120,'Overlap (m)',[0,20,40,60,80,100,120]],k:[10,120,'Speed (km/h)',[10,30,50,70,90,120]],g:[-10,10,'Gradient (‰)',[-10,-5,0,5,10]]};
+function sweep(p){let [a,b]=axes[axis],arr=[];for(let i=a*10;i<=b*10;i++){let x=i/10;arr.push({x,...at({...p,[axis]:x})})}return arr}
+for(const key of ['k','g','o']){
+ const n=el(key),s=el(key+'s');
+ s.oninput=()=>{n.value=s.value;draw()};
+ n.oninput=()=>{if(n.value!==''&&n.validity.valid){s.value=n.value;draw()}};
+ n.onchange=n.onblur=()=>{n.value=s.value};
+}
+function preset(k,g){for(const [key,val] of Object.entries({k,g,o:120})){el(key).value=el(key+'s').value=val}draw()}
+document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>preset(+b.dataset.v,+b.dataset.g));
+document.querySelectorAll('[data-axis]').forEach(b=>b.onclick=()=>{axis=b.dataset.axis;draw()});
+el('reset').onclick=()=>{axis='o';preset(70,0)};
+function save(data,type,ext){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type}));a.download='case1-'+axis+'.'+ext;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500)}
+el('csv').onclick=()=>{const p=inputs();save('speed_kmh,grade_per_mille,overlap_m,SBI1_m,SBI2_m,FLOI_m,shift_m,governing\n'+sweep(p).map(q=>{const t={...p,[axis]:q.x};return [t.k,t.g,t.o,...[q.first,q.second,q.f,q.shift].map(v=>v.toFixed(6)),govern(q)].join(',')}).join('\n'),'text/csv','csv')};
+el('save').onclick=()=>{let p=inputs(),s=plot.cloneNode(true),w=s.viewBox.baseVal.width,h=s.viewBox.baseVal.height;s.querySelector('#cursor').innerHTML='';save('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+w+' '+(h+78)+'" width="'+w*2+'" height="'+((h+78)*2)+'"><rect width="100%" height="100%" fill="white"/><g font-family="Arial" font-size="12"><text x="6" y="17">Case 1 · '+p.k+' km/h · '+p.o+' m overlap · '+p.g+'‰ grade</text><text x="6" y="37" fill="#155cba">SBI1 solid</text><text x="105" y="37" fill="#b34412">SBI2 dashed</text><text x="195" y="37" fill="#007969">FLOI ring</text></g><g transform="translate(0 49)">'+s.innerHTML+'</g><text x="6" y="'+(h+66)+'" font-family="Arial" font-size="11">Illustrative thresholds · Uniform grade · Stop target</text></svg>','image/svg+xml','svg')};
+window.onresize=draw;draw();
+</script></body></html>
