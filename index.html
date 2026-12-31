@@ -1,0 +1,48 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>KAVACH | Braking curve study</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f5ed;color:#132f40;font:16px/1.48 system-ui,sans-serif}main{max-width:1080px;margin:auto;padding:30px 22px}header,section,.buttons{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header,small{font-size:12px;font-weight:700;letter-spacing:1.3px}header{border-bottom:1px solid #b4c5c2;padding-bottom:15px;color:#006957}h1{font-size:clamp(28px,4vw,43px);line-height:1.14;letter-spacing:-1.4px;margin:28px 0 10px}p{margin:0 0 17px}button{font:inherit;font-size:14px;background:white;border:1px solid #b4c5c2;border-radius:20px;padding:8px 14px;color:inherit;cursor:pointer}button:hover,button.on{color:white;background:#006957}.buttons{justify-content:flex-start;gap:7px}article{display:grid;grid-template-columns:260px 1fr;gap:18px;margin:22px 0}aside,figure,details{margin:0;border:1px solid #d5ded7;border-radius:14px;background:white;padding:20px}label{display:block;margin-bottom:24px;font-weight:600;font-size:14px}output{float:right;color:#006957}input{display:block;accent-color:#007c69;width:100%;margin:11px 0 0}section{background:#123244;padding:17px 22px;border-radius:10px;color:white}strong{font-size:27px;display:block;font-variant-numeric:tabular-nums;color:#8de6d1}figure{min-width:0}svg{display:block;width:100%;margin:10px 0}summary{font-weight:600;cursor:pointer}footer,aside p{font-size:14px;color:#435a66}footer{margin-top:20px}#why{margin:0;border-left:3px solid #007c69;padding-left:12px}details p{margin:12px 0}a{color:#006957}@media(max-width:760px){article{grid-template-columns:1fr}main{padding:16px 10px}figure{padding:10px}aside{display:grid;grid-template-columns:1fr 1fr;gap:10px}label{margin:0}aside p{margin:0}strong{font-size:21px}section{padding:10px}small{font-size:10px}}
+</style>
+<main><header><span>RAILWAY SYSTEMS &nbsp; / &nbsp; KAVACH</span><span>EDUCATIONAL STUDY · 01</span></header>
+<h1>Does 100 m of overlap move the brake point by 100 m?</h1>
+<p>Compare the two service brake thresholds for a stop. The larger distance calls for earlier intervention.</p>
+<div class="buttons"><button data-v="70" data-g="0">70 km/h · level</button><button data-v="120" data-g="0">120 km/h · level</button><button data-v="120" data-g="-10">1 in 100 falling</button><button data-v="120" data-g="10">1 in 100 rising</button></div>
+<article><aside>
+<label>Speed <output id="vo"></output><input id="speed" type="range" min="10" max="120" value="70" aria-label="Speed in km/h"></label>
+<label>Overlap <output id="oo"></output><input id="over" type="range" min="0" max="120" value="100" aria-label="Overlap in metres"></label>
+<label>Gradient <output id="go"></output><input id="grade" type="range" min="-10" max="10" value="0" aria-label="Signed gradient in per mille"></label>
+<p>Positive grades rise in the direction of travel. Negative grades fall.</p>
+<p>Distances are measured before the end of authority (EOA). A negative value lies beyond the EOA. Overlap does not authorise further movement.</p>
+</aside><figure><section aria-live="polite"><div><small>INTERVENTION · FLOI</small><strong id="floi"></strong></div><div><small>SHIFT VS ZERO OVERLAP</small><strong id="shift"></strong></div></section>
+<svg id="plot" viewBox="0 0 620 295" role="img" aria-label="Service brake thresholds versus overlap"></svg>
+<p id="why"></p></figure></article>
+<details open><summary>Follow the calculation</summary><p id="calc"></p><p>Full service deceleration is 0.9 m/s² up to 70 km/h and 0.6 m/s² above it. Emergency deceleration is 1.0 m/s². For each band, distance = (initial speed² − final speed²) / (2 × effective deceleration). Speeds are in m/s. Add the signed grade contribution to each deceleration.</p><p>Service path (SBI1) = service braking distance + 9v. Emergency-based path (SBI2) = emergency braking distance − overlap + 5v + 9v. FLOI = max(SBI1, SBI2). The chart shows threshold distances at one speed, not a time history.</p></details>
+<footer>Independent illustration based on CoE/Kavach/2024/004 v0.1, September 2024 field-trial draft, Table 10, Figure 35 and §4.2.6. The example follows the worked delay values despite reversed labels in Table 9. Uniform gradient, 10% rotating mass, constant speed during equivalent delays, no estimation error. No release-speed logic, command generation or physical train simulation. Unsuitable for operational decisions.</footer></main>
+<script>
+const el=id=>document.getElementById(id), fmt=n=>n.toFixed(2)+' m';
+function model(k,o,g){
+ const v=k/3.6,l=Math.min(v,70/3.6),a=9.81*g/1100;
+ const s=l*l/(2*(.9+a))+(v*v-l*l)/(2*(.6+a)),e=v*v/(2*(1+a));
+ const first=s+9*v,base=e+14*v,second=base-o,f=Math.max(first,second);
+ return {v,a,s,e,first,base,second,f,shift:Math.max(first,base)-f};
+}
+function draw(){
+ const k=+el('speed').value,o=+el('over').value,g=+el('grade').value;
+ const {v,a,s,e,first,base,second,f,shift}=model(k,o,g);
+ document.querySelectorAll('button').forEach(b=>b.classList.toggle('on',+b.dataset.v===k&&+b.dataset.g===g&&o===100));
+ const set=(id,val)=>el(id).textContent=val;
+ set('vo',k+' km/h');set('oo',o+' m');set('go',g+'‰');set('floi',fmt(f));set('shift',fmt(shift));
+ const cross=base-first;
+ set('why',(Math.abs(first-second)<1e-8?'Both paths coincide.':(first>second?'SBI1':'SBI2')+' governs here.')+' '+(cross<=0?'SBI1 already governs at zero overlap.':cross<=120?'The paths meet at '+fmt(cross)+' of overlap. Beyond that, SBI1 fixes the service threshold.':'SBI2 governs across the plotted range.'));
+ set('calc','At '+v.toFixed(3)+' m/s, grade contributes '+a.toFixed(5)+' m/s². SBI1 = '+fmt(s)+' + '+fmt(9*v)+' = '+fmt(first)+'. SBI2 = '+fmt(e)+' − '+fmt(o)+' + '+fmt(5*v)+' + '+fmt(9*v)+' = '+fmt(second)+'. Values rounded for display.');
+ const lo=Math.min(first,base-120),hi=Math.max(first,base),x=t=>76+4.3*t,y=d=>220-145*(d-lo)/(hi-lo);
+ const line=(a,b,c,d,f,w=1,dash='')=>'<line x1="'+a+'" y1="'+b+'" x2="'+c+'" y2="'+d+'" stroke="'+f+'" stroke-width="'+w+'" stroke-dasharray="'+dash+'"/>';
+ const text=(a,b,t,f='#324d5a',align='middle')=>'<text font-size="17" x="'+a+'" y="'+b+'" text-anchor="'+align+'" fill="'+f+'">'+t+'</text>';
+ let h=text(10,25,'SBI1   '+fmt(first),'#145eb1','start')+text(300,25,'SBI2   '+fmt(second),'#ad4215','start');
+ for(let i=0;i<=4;i++){let d=lo+i*(hi-lo)/4;h+=line(76,y(d),592,y(d),'#dde4e5')+text(66,y(d)+6,d.toFixed(0),undefined,'end')}
+ for(let i=0;i<=120;i+=20)h+=text(x(i),254,i);
+ h+=text(334,287,'Overlap (m)')+text(12,55,'m',undefined,'start')+line(x(o),56,x(o),234,'#536c71',1.6,'4 4')+line(76,y(first),592,y(first),'#145eb1',4)+line(76,y(base),592,y(base-120),'#ad4215',4,'10 4')+'<circle cx="'+x(o)+'" cy="'+y(f)+'" r="7" fill="#006957" stroke="white" stroke-width="2"/>';
+ el('plot').innerHTML=h;
+}
+document.querySelectorAll('input').forEach(i=>i.oninput=draw);
+document.querySelectorAll('button').forEach(b=>b.onclick=()=>{el('speed').value=b.dataset.v;el('grade').value=b.dataset.g;el('over').value=100;draw()});draw()
+</script></html>
