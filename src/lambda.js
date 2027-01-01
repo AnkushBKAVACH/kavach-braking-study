@@ -2,7 +2,7 @@
 // SUBSET-026-3 v3.4.0, A.3.7–A.3.9. See docs/design.md.
 'use strict';
 
-function brakeProfile(percent, length, service) {
+function brakeProfile(percent, length, service, ceiling = 120) {
   const input = service ? Math.min(percent, 135) : percent;
   const limit = 16.85 * input ** 0.428;
   const hundreds = (service ? length : Math.max(400, length)) / 100;
@@ -10,11 +10,12 @@ function brakeProfile(percent, length, service) {
     ? 3 + 1.5 * hundreds + 0.10 * hundreds ** 2
     : 2.30 + 0.17 * hundreds ** 2;
 
-  // Endpoints above 120 are clipped. Skip any band hidden by the first step.
+  // Clip at the requested ceiling (120 or 125). Skip any band hidden by the first step.
   const candidates = [
-    [Math.min(120, limit), 0.0075 * input + 0.076],
+    [Math.min(ceiling, limit), 0.0075 * input + 0.076],
     [100, ((-6.30e-7 * input + 6.10e-5) * input + 4.72e-3) * input + 0.0663],
-    [120, ((2.73e-7 * input - 4.54e-6) * input + 5.14e-3) * input + 0.1300]
+    [120, ((2.73e-7 * input - 4.54e-6) * input + 5.14e-3) * input + 0.1300],
+    [ceiling, ((5.58e-8 * input - 6.76e-6) * input + 5.81e-3) * input + 0.0479]
   ];
   let start = 0;
   const bands = [];
@@ -49,4 +50,4 @@ function evaluateTrain(mass, brakedWeight, length, speed) {
   return {percent, service: evaluate(true), emergency: evaluate(false)};
 }
 
-if (typeof module !== 'undefined') module.exports = {evaluateTrain};
+if (typeof module !== 'undefined') module.exports = {evaluateTrain, brakeProfile};

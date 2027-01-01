@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Railway braking lab · Route and train experiments</title>
+<link rel="stylesheet" href="lab.css">
+<style>
+main{max-width:1240px}header{margin-bottom:16px}
+#menu{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+#menu a{background:white;border:1px solid #d6e1e5;border-radius:7px;padding:8px;font-size:13px;text-decoration:none;font-weight:600}
+#menu a:hover,#menu a[aria-current]{background:#07695e;color:white}
+#menu b{display:block;font-size:11px;opacity:.8}
+#labels{display:flex;flex-wrap:wrap;gap:14px;font-size:14px}
+#labels span{border-top:3px solid;padding-top:4px}
+#labels b{display:block;font-size:20px}
+select{font:inherit;color:inherit;background:white;border:1px solid #b6c8ce;padding:5px;border-radius:6px}
+#story{padding:12px;background:#e5f5ef;border-radius:8px;margin:0}
+#story[data-over=true]{background:#ffebe1;color:#982c12}
+#report{padding:16px;background:white;border-radius:12px;margin:16px 0}
+#report p{margin:10px 0}
+@media(max-width:860px){#menu{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:540px){#menu{grid-template-columns:repeat(3,1fr)}#menu a{padding:5px;font-size:12px}#labels b{font-size:16px}}
+</style></head><body class="lab"><main>
+<header>Railway systems &nbsp; / &nbsp; Braking lab<nav><a href="https://github.com/AnkushBKAVACH/kavach-braking-study">Source ↗</a><a href="https://github.com/AnkushBKAVACH/kavach-braking-study/blob/main/docs/experiments.md">Methods &amp; tests ↗</a></nav></header>
+<nav id="menu" aria-label="Experiments"></nav>
+<h1 id="title"></h1><p id="intro"></p>
+<div id="workspace">
+<article><aside><div class="row"><small>Train &amp; route</small><button id="reset">Reset</button></div>
+<div id="fields"></div><p role="alert" id="error"></p>
+<button id="download">Export CSV</button></aside>
+<figure id="figure"><div id="labels"></div>
+<svg id="plot" role="img" aria-label="Experiment graph"></svg>
+<p id="story" aria-live="polite"></p></figure></article>
+</div><div id="report" class="scroll"></div>
+<p>Illustrative engineering models only. No train control, approved braking limits or field validation. SB means service brake and EB means emergency brake.</p>
+</main><script src="src/lambda.js"></script><script src="src/route.js"></script><script src="src/experiments.js"></script><script src="src/lab.js"></script></body></html>

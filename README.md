@@ -1,5 +1,22 @@
 # Railway braking lab
 
+[**Open the interactive lab**](https://ankushbkavach.github.io/kavach-braking-study/lab.html#8) · [Model and verification matrix](docs/experiments.md) · [MATLAB files](matlab) · [Classical B machine](formal)
+
+**Does the nearest speed restriction always govern?** Start at 90 km/h in Case 8. Change λ from 80% to 50%. The controlling target moves from the nearer 75 km/h restriction to the farther 40 km/h restriction. Then try Case 11 to see why issuing a brake demand and achieving the requested deceleration are separate events.
+
+| Train and route | Supervision and assurance |
+|---|---|
+| [01 · Overlap and intervention](https://ankushbkavach.github.io/kavach-braking-study/index.html) | [08 · Multiple targets](https://ankushbkavach.github.io/kavach-braking-study/lab.html#8) |
+| [02 · Lambda and train length](https://ankushbkavach.github.io/kavach-braking-study/lambda.html) | [09 · Delay and braking effort](https://ankushbkavach.github.io/kavach-braking-study/lab.html#9) |
+| [03 · Passenger and freight](https://ankushbkavach.github.io/kavach-braking-study/lab.html#3) | [10 · Closed-loop stop](https://ankushbkavach.github.io/kavach-braking-study/lab.html#10) |
+| [04 · Gradient transitions](https://ankushbkavach.github.io/kavach-braking-study/lab.html#4) | [11 · Fault injection](https://ankushbkavach.github.io/kavach-braking-study/lab.html#11) |
+| [05 · Service and emergency distances](https://ankushbkavach.github.io/kavach-braking-study/lab.html#5) | [12 · Requirements and tests](https://ankushbkavach.github.io/kavach-braking-study/lab.html#12) |
+| [06 · Supervision boundaries](https://ankushbkavach.github.io/kavach-braking-study/lab.html#6) | [13 · MATLAB and Simulink](https://ankushbkavach.github.io/kavach-braking-study/lab.html#13) |
+| [07 · Speed and position uncertainty](https://ankushbkavach.github.io/kavach-braking-study/lab.html#7) | [14 · Atelier B](https://ankushbkavach.github.io/kavach-braking-study/lab.html#14) |
+
+Cases 1–11 run in the browser. Case 12 links the requirements to reproducible checks. Cases 13–14 provide source files and verification instructions. MATLAB, Simulink and Atelier B execution remains pending. These examples are independent engineering studies with no operational approval.
+
+
 [**Run Case 2 · Lambda model**](https://ankushbkavach.github.io/kavach-braking-study/lambda.html)　|　[Case 1 · Overlap](https://ankushbkavach.github.io/kavach-braking-study/)　|　[System design and tests](docs/design.md)
 
 **Two passenger trains approach a stop at 120 km/h. Both have a braked weight percentage of 80%. Why does one need 260 m more in this model?**
@@ -27,7 +44,7 @@ The extra 7.8 seconds account for the entire **260 m** difference. [Try the two 
 Open **lambda.html** with the project folders intact or use the live page. Run both suites from the repository root with Node.js 18+ and Python 3.10+.
 
 ```sh
-node --test tests/lambda.test.js
+node --test tests/*.test.js
 python3 verify.py
 ```
 
